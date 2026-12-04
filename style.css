@@ -1,0 +1,140 @@
+button {
+    background-color: #E558BF;
+    color: #E8E3E3;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+button img{
+    display: block;
+    width: 50px;
+    margin: 0;
+    border: none;
+}
+
+button:hover{
+    background-color: #DD22AB;
+    color: #CABEBE    
+}
+
+body{
+    background-color: #5878E5;
+    margin: 0;
+}
+
+.Topbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: stretch;
+    gap: 10px; /* Change to 0 if you want the buttons to touch each other too */
+    width: 100%;
+    background-color: #1C40B5;
+}
+
+.Topbar button {
+    background-color: #1C40B5;
+    color: #E8E3E3;
+    border: none;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    cursor: pointer;
+}
+
+.Topbar button img {
+    display: block;
+    width: 50px;
+    height: 100%;
+    object-fit: cover;
+}
+
+section{
+    display: none;
+    padding: 24px;
+    font-family: system-ui, -apple-system, sans-serif;
+    color: #F4F6FF;
+}
+
+section:target{
+    display: block;
+}
+
+section h1 {
+    text-align: center;
+    margin-top: 0;
+}
+
+.contact-card {
+    max-width: 500px;
+    margin: 24px auto;
+    padding: 24px;
+    background-color: #1C40B5;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.contact-card h2 {
+    margin-top: 0;
+    margin-bottom: 18px;
+    font-size: 1.4rem;
+}
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    background-color: #F4F6FF;
+    color: #1A2238;
+    font-family: inherit;
+    font-size: 0.95rem;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #E558BF;
+}
+
+#SendMailButton {
+    width: 100%;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 12px 20px;
+    margin-top: 6px;
+}
+
+#SendMailButton:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.form-status {
+    margin: 12px 0 0;
+    min-height: 1.2em;
+    font-size: 0.92rem;
+    text-align: center;
+}
+
+.form-status.success {
+    color: #9BF6B0;
+}
+
+.form-status.error {
+    color: #FFD1D1;
+}
