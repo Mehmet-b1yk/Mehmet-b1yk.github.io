@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DÇH.lab — Düzgün Çembersel Hareket Vitrini ve Etkileşimli Simülasyonlar</title>
+  <meta name="description" content="Düzgün Çembersel Hareket (DÇH) için etkileşimli fizik vitrini: parametrik denklemler, vektör simülasyonları, harmonik dalga izdüşümleri, teğetsel fırlama deneyleri ve görsel galeri." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="DÇH.lab Ana Sayfa">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="26" height="26" fill="none">
+            <circle cx="14" cy="14" r="10.5" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2.5" opacity="0.55"/>
+            <line x1="14" y1="14" x2="21.4" y2="6.6" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/>
+            <line x1="21.4" y1="6.6" x2="15.8" y2="2.2" stroke="#059669" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="14" cy="14" r="2.2" fill="currentColor"/>
+            <circle cx="21.4" cy="6.6" r="3" fill="#E11D48"/>
+          </svg>
+        </span>
+        <span class="brand-name">DÇH<span class="brand-accent">.lab</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Ana Gezinme">
+        <a href="#simulator">Simülatör</a>
+        <a href="#functions">Fonksiyonlar</a>
+        <a href="#waves">Harmonik Dalgalar</a>
+        <a href="#experiments">Deneyler</a>
+        <a href="#problems">Problemler</a>
+        <a href="#gallery">Görsel Galeri</a>
+        <a href="#code">Kod</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="openAddModalBtn" class="btn btn-secondary btn-sm" type="button">
+          <span aria-hidden="true">+</span> Vitrin Ekle
+        </button>
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Karanlık modu değiştir" title="Karanlık / Aydınlık Tema Değiştir">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Showcase Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Klasik Mekanik &middot; Parametrik Vektör Vitrini
+          </div>
+          <h1 class="hero-title">
+            Düzgün Çembersel <span class="title-accent">Hareket</span>
+          </h1>
+          <p class="hero-subtitle">
+            Sabit süratli çembersel hareketi yöneten kesin matematiksel fonksiyonları; gerçek zamanlı vektör simülasyonları, eşzamanlı harmonik dalgalar, fizik deneyleri ve görsel modellerle keşfedin.
+          </p>
+
+          <div class="hero-formula-strip" aria-label="Temel parametrik konum denklemi">
+            <span class="formula-tag">TEMEL DENKLEM</span>
+            <span class="math-expr">
+              <span class="vec">r</span>(<em>t</em>) = <em>R</em> cos(&omega;<em>t</em> + &phi;<sub>0</sub>)<span class="vec">&icirc;</span> + <em>R</em> sin(&omega;<em>t</em> + &phi;<sub>0</sub>)<span class="vec">&jcirc;</span>
+            </span>
+          </div>
+
+          <div class="hero-cta">
+            <a href="#simulator" class="btn btn-primary">Vektör Simülatörünü Başlat</a>
+            <a href="#functions" class="btn btn-outline">6 DÇH Fonksiyonunu İncele</a>
+          </div>
+
+          <div class="hero-legend">
+            <span class="legend-chip"><i class="dot dot-r"></i>Konum <span class="mono">r(t)</span></span>
+            <span class="legend-chip"><i class="dot dot-v"></i>Hız <span class="mono">v(t)</span></span>
+            <span class="legend-chip"><i class="dot dot-a"></i>İvme <span class="mono">a<sub>c</sub>(t)</span></span>
+            <span class="legend-chip"><i class="dot dot-w"></i>Faz <span class="mono">&theta;(t)</span></span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="hero-image-frame">
+            <img src="images/hero-orrery.jpg" alt="Düzgün çembersel hareketi gösteren pirinç ve cam hassas mekanik gezegen modeli" loading="eager" />
+            <div class="hero-telemetry-overlay" aria-live="polite">
+              <div class="overlay-stat">
+                <span class="overlay-label">&theta;(t)</span>
+                <span class="overlay-val mono" id="heroAngleVal">0.00 rad</span>
+              </div>
+              <div class="overlay-divider"></div>
+              <div class="overlay-stat">
+                <span class="overlay-label">|v|</span>
+                <span class="overlay-val mono" id="heroSpeedVal">4.50 m/s</span>
+              </div>
+              <div class="overlay-divider"></div>
+              <div class="overlay-stat">
+                <span class="overlay-label">|a<sub>c</sub>|</span>
+                <span class="overlay-val mono" id="heroAccelVal">8.10 m/s&sup2;</span>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Interactive Primary Simulator -->
+    <section id="simulator" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">01 &mdash; Etkileşimli Çalışma Alanı</p>
+            <h2 class="section-title">Gerçek Zamanlı Vektör ve Yörünge Simülatörü</h2>
+          </div>
+          <p class="section-desc">
+            Yarıçap, açısal hız, kütle ve başlangıç fazını değiştirin. Faz açısını elle ayarlamak için yörüngedeki parçacığı doğrudan tuval üzerinde sürükleyebilirsiniz.
+          </p>
+        </div>
+
+        <!-- Preset Bar -->
+        <div class="preset-bar" role="group" aria-label="Simülasyon hazır ayarları">
+          <span class="preset-label">Hazır Ayarlar:</span>
+          <button class="preset-pill active" data-preset="standard" type="button">Standart Yörünge</button>
+          <button class="preset-pill" data-preset="satellite" type="button">Yörünge Uydusu</button>
+          <button class="preset-pill" data-preset="centrifuge" type="button">Yüksek-G Santrifüj</button>
+          <button class="preset-pill" data-preset="banked" type="button">Eğimli Velodrom</button>
+          <button class="preset-pill" data-preset="clockwise" type="button">Saat Yönünde Dönüş (&omega; &lt; 0)</button>
+        </div>
+
+        <div class="simulator-layout">
+          <!-- Canvas Panel -->
+          <div class="card stage-card">
+            <div class="stage-toolbar">
+              <div class="toolbar-group">
+                <button id="playPauseBtn" class="btn btn-primary btn-sm" type="button">Duraklat</button>
+                <button id="stepBtn" class="btn btn-secondary btn-sm" type="button" title="15 derece ilerlet">Adım +15&deg;</button>
+                <button id="resetBtn" class="btn btn-secondary btn-sm" type="button">Sıfırla t=0</button>
+              </div>
+              <div class="toolbar-group speed-group" role="group" aria-label="Zaman ölçeği">
+                <span class="toolbar-label">Hız</span>
+                <button class="speed-btn" data-speed="0.25" type="button">0.25&times;</button>
+                <button class="speed-btn" data-speed="0.5" type="button">0.5&times;</button>
+                <button class="speed-btn active" data-speed="1" type="button">1&times;</button>
+                <button class="speed-btn" data-speed="2" type="button">2&times;</button>
+              </div>
+            </div>
+
+            <div class="canvas-wrapper" id="mainCanvasWrapper">
+              <canvas id="mainSimCanvas" aria-label="Etkileşimli Düzgün Çembersel Hareket tuvali"></canvas>
+              <div class="canvas-hint">İpucu: &theta; açısını elle ayarlamak için parçacığa tıklayıp sürükleyin</div>
+              <div class="canvas-time-badge mono" id="simTimeBadge">t = 0.00 s</div>
+            </div>
+
+            <!-- Vector Layer Toggles -->
+            <div class="vector-toggles" role="group" aria-label="Vektör katmanı anahtarları">
+              <label class="toggle-chip">
+                <input type="checkbox" id="togglePos" checked />
+                <span class="dot dot-r"></span> Konum <span class="mono">r</span>
+              </label>
+              <label class="toggle-chip">
+                <input type="checkbox" id="toggleVel" checked />
+                <span class="dot dot-v"></span> Hız <span class="mono">v</span>
+              </label>
+              <label class="toggle-chip">
+                <input type="checkbox" id="toggleAcc" checked />
+                <span class="dot dot-a"></span> Merkezcil <span class="mono">a<sub>c</sub></span>
+              </label>
+              <label class="toggle-chip">
+                <input type="checkbox" id="toggleForce" />
+                <span class="dot dot-f"></span> Kuvvet <span class="mono">F<sub>c</sub></span>
+              </label>
+              <label class="toggle-chip">
+                <input type="checkbox" id="toggleProj" checked />
+                <span class="dot dot-w"></span> X/Y İzdüşümleri
+              </label>
+              <label class="toggle-chip">
+                <input type="checkbox" id="toggleTrail" checked />
+                <span class="dot dot-n"></span> Yörünge İzi
+              </label>
+            </div>
+          </div>
+
+          <!-- Controls & Telemetry Panel -->
+          <div class="controls-column">
+            <div class="card controls-card">
+              <h3 class="panel-title">Parametreler</h3>
+
+              <div class="control-row">
+                <div class="control-header">
+                  <label for="radiusSlider">Yarıçap (<em>R</em>)</label>
+                  <span class="mono control-value" id="radiusValue">2.50 m</span>
+                </div>
+                <input id="radiusSlider" type="range" min="0.5" max="4.5" step="0.05" value="2.5" />
+              </div>
+
+              <div class="control-row">
+                <div class="control-header">
+                  <label for="omegaSlider">Açısal Hız (&omega;)</label>
+                  <span class="mono control-value" id="omegaValue">1.80 rad/s</span>
+                </div>
+                <input id="omegaSlider" type="range" min="-6.0" max="6.0" step="0.05" value="1.8" />
+              </div>
+
+              <div class="control-row">
+                <div class="control-header">
+                  <label for="massSlider">Parçacık Kütlesi (<em>m</em>)</label>
+                  <span class="mono control-value" id="massValue">2.00 kg</span>
+                </div>
+                <input id="massSlider" type="range" min="0.5" max="10.0" step="0.1" value="2.0" />
+              </div>
+
+              <div class="control-row">
+                <div class="control-header">
+                  <label for="phaseSlider">Başlangıç Fazı (&phi;<sub>0</sub>)</label>
+                  <span class="mono control-value" id="phaseValue">0&deg; (0.00 rad)</span>
+                </div>
+                <input id="phaseSlider" type="range" min="0" max="360" step="1" value="0" />
+              </div>
+            </div>
+
+            <div class="card telemetry-card">
+              <div class="telemetry-head">
+                <h3 class="panel-title">Canlı Telemetri</h3>
+                <span class="ortho-badge mono" id="orthoCheck">r &middot; v = 0.000</span>
+              </div>
+              <div class="telemetry-grid">
+                <div class="stat-box">
+                  <span class="stat-label">Açı &theta;(t)</span>
+                  <span class="stat-value mono" id="telAngle">0.00 rad</span>
+                  <span class="stat-sub mono" id="telAngleDeg">0.0&deg;</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-label">Çizgisel Sürat |v|</span>
+                  <span class="stat-value mono text-v" id="telSpeed">4.50 m/s</span>
+                  <span class="stat-sub">v = |&omega;|R</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-label">Merkezcil |a<sub>c</sub>|</span>
+                  <span class="stat-value mono text-a" id="telAccel">8.10 m/s&sup2;</span>
+                  <span class="stat-sub mono" id="telGForce">0.83 g</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-label">Merkezcil |F<sub>c</sub>|</span>
+                  <span class="stat-value mono text-f" id="telForce">16.20 N</span>
+                  <span class="stat-sub">F<sub>c</sub> = m&omega;&sup2;R</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-label">Periyot T</span>
+                  <span class="stat-value mono" id="telPeriod">3.49 s</span>
+                  <span class="stat-sub">T = 2&pi;/|&omega;|</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-label">Frekans f</span>
+                  <span class="stat-value mono" id="telFreq">0.29 Hz</span>
+                  <span class="stat-sub mono" id="telRPM">17.2 dev/dk</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 6 Core Mathematical Functions Showcase -->
+    <section id="functions" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">02 &mdash; Matematiksel Anatomi</p>
+            <h2 class="section-title">Temel Düzgün Çembersel Hareket Fonksiyonları</h2>
+          </div>
+          <p class="section-desc">
+            Aşağıdaki her formül etkin simülatör durumuyla gerçek zamanlı güncellenir; böylece zamana göre türevin konum, hız ve merkezcil ivmeyi nasıl bağladığını doğrudan izleyebilirsiniz.
+          </p>
+        </div>
+
+        <div class="functions-grid">
+          <!-- Function 1: Angular Position -->
+          <article class="card fn-card" data-fn="angle">
+            <div class="fn-card-top">
+              <span class="fn-badge badge-w">01 &middot; Kinematik</span>
+              <span class="fn-unit mono">rad</span>
+            </div>
+            <h3 class="fn-title">Açısal Konum</h3>
+            <div class="fn-formula">
+              &theta;(<em>t</em>) = &omega;<em>t</em> + &phi;<sub>0</sub>
+            </div>
+            <p class="fn-desc">
+              Pozitif x ekseninden itibaren sabit &omega; açısal hızıyla doğrusal olarak taranan açıyı tanımlar.
+            </p>
+            <div class="fn-live-box">
+              <div class="fn-live-row">
+                <span>Güncel &theta;(t)</span>
+                <strong class="mono text-w" id="fnThetaLive">0.00 rad</strong>
+              </div>
+              <div class="fn-live-row">
+                <span>Yay uzunluğu s = R&Delta;&theta;</span>
+                <strong class="mono" id="fnArcLive">0.00 m</strong>
+              </div>
+            </div>
+            <canvas class="fn-mini-canvas" id="miniCanvasTheta" height="68"></canvas>
+          </article>
+
+          <!-- Function 2: Parametric Position -->
+          <article class="card fn-card" data-fn="position">
+            <div class="fn-card-top">
+              <span class="fn-badge badge-r">02 &middot; Konum Vektörü</span>
+              <span class="fn-unit mono">m</span>
+            </div>
+            <h3 class="fn-title">Parametrik Konum Vektörü</h3>
+            <div class="fn-formula">
+              <span class="vec">r</span>(<em>t</em>) = &langle;<em>R</em> cos&theta;, <em>R</em> sin&theta;&rangle;
+            </div>
+            <p class="fn-desc">
+              Her anda sabit |r(t)| = R büyüklüğünü koruyarak açıyı Kartezyen koordinatlara dönüştürür.
+            </p>
+            <div class="fn-live-box">
+              <div class="fn-live-row">
+                <span>x(t) = R cos&theta;</span>
+                <strong class="mono text-r" id="fnXLive">2.50 m</strong>
+              </div>
+              <div class="fn-live-row">
+                <span>y(t) = R sin&theta;</span>
+                <strong class="mono text-r" id="fnYLive">0.00 m</strong>
+              </div>
+            </div>
+            <canvas class="fn-mini-canvas" id="miniCanvasPos" height="68"></canvas>
+          </article>
+
+          <!-- Function 3: Tangential Velocity -->
+          <article class="card fn-card" data-fn="velocity">
+            <div class="fn-card-top">
+              <span class="fn-badge badge-v">03 &middot; Birinci Türev</span>
+              <span class="fn-unit mono">m/s</span>
+            </div>
+            <h3 class="fn-title">Teğetsel Hız Vektörü</h3>
+            <div class="fn-formula">
+              <span class="vec">v</span>(<em>t</em>) = <span class="frac"><span>d<span class="vec">r</span></span><span>dt</span></span> = &langle;&minus;<em>R</em>&omega; sin&theta;, <em>R</em>&omega; cos&theta;&rangle;
+            </div>
+            <p class="fn-desc">
+              Çembersel yörüngeye daima teğet ve konum vektörüne diktir (<span class="mono">r &middot; v = 0</span>); büyüklüğü sabit <span class="mono">|v| = |&omega;|R</span> değerindedir.
+            </p>
+            <div class="fn-live-box">
+              <div class="fn-live-row">
+                <span>v<sub>x</sub>(t), v<sub>y</sub>(t)</span>
+                <strong class="mono text-v" id="fnVelLive">(0.00, 4.50) m/s</strong>
+              </div>
+              <div class="fn-live-row">
+                <span>Sürat |v| = |&omega;|R</span>
+                <strong class="mono" id="fnSpeedLive">4.50 m/s</strong>
+              </div>
+            </div>
+            <canvas class="fn-mini-canvas" id="miniCanvasVel" height="68"></canvas>
+          </article>
+
+          <!-- Function 4: Centripetal Acceleration -->
+          <article class="card fn-card" data-fn="acceleration">
+            <div class="fn-card-top">
+              <span class="fn-badge badge-a">04 &middot; İkinci Türev</span>
+              <span class="fn-unit mono">m/s&sup2;</span>
+            </div>
+            <h3 class="fn-title">Merkezcil İvme</h3>
+            <div class="fn-formula">
+              <span class="vec">a</span><sub>c</sub>(<em>t</em>) = <span class="frac"><span>d<span class="vec">v</span></span><span>dt</span></span> = &minus;&omega;&sup2;<span class="vec">r</span>(<em>t</em>)
+            </div>
+            <p class="fn-desc">
+              Daima çember merkezine doğru (<span class="mono">r</span> vektörüne 180&deg; zıt) yönelir ve sürati değiştirmeden hız yönünü büker. Büyüklüğü <span class="mono">a<sub>c</sub> = v&sup2;/R = &omega;&sup2;R</span>.
+            </p>
+            <div class="fn-live-box">
+              <div class="fn-live-row">
+                <span>a<sub>x</sub>(t), a<sub>y</sub>(t)</span>
+                <strong class="mono text-a" id="fnAccLive">(-8.10, 0.00) m/s&sup2;</strong>
+              </div>
+              <div class="fn-live-row">
+                <span>v&sup2;/R = &omega;&sup2;R</span>
+                <strong class="mono" id="fnAccMagLive">8.10 m/s&sup2;</strong>
+              </div>
+            </div>
+            <canvas class="fn-mini-canvas" id="miniCanvasAcc" height="68"></canvas>
+          </article>
+
+          <!-- Function 5: Period & Frequency -->
+          <article class="card fn-card" data-fn="period">
+            <div class="fn-card-top">
+              <span class="fn-badge badge-n">05 &middot; Zamansal Döngü</span>
+              <span class="fn-unit mono">s / Hz</span>
+            </div>
+            <h3 class="fn-title">Periyot ve Frekans</h3>
+            <div class="fn-formula">
+              <em>T</em> = <span class="frac"><span>2&pi;</span><span>|&omega;|</span></span> , &nbsp; <em>f</em> = <span class="frac"><span>1</span><span><em>T</em></span></span> = <span class="frac"><span>|&omega;|</span><span>2&pi;</span></span>
+            </div>
+            <p class="fn-desc">
+              Periyot <em>T</em> bir tam 2&pi; tur için geçen süredir; frekans <em>f</em> saniyedeki tur sayısını verir (sabit &omega; için yarıçaptan bağımsızdır).
+            </p>
+            <div class="fn-live-box">
+              <div class="fn-live-row">
+                <span>Periyot T / Frekans f</span>
+                <strong class="mono" id="fnPeriodLive">3.49 s &middot; 0.29 Hz</strong>
+              </div>
+              <div class="fn-live-row">
+                <span>Tamamlanan tur</span>
+                <strong class="mono" id="fnRevsLive">0.00 tur</strong>
+              </div>
+            </div>
+            <canvas class="fn-mini-canvas" id="miniCanvasCycle" height="68"></canvas>
+          </article>
+
+          <!-- Function 6: Centripetal Force -->
+          <article class="card fn-card" data-fn="force">
+            <div class="fn-card-top">
+              <span class="fn-badge badge-f">06 &middot; Newton'un 2. Yasası</span>
+              <span class="fn-unit mono">N</span>
+            </div>
+            <h3 class="fn-title">Merkezcil Kuvvet</h3>
+            <div class="fn-formula">
+              <span class="vec">F</span><sub>c</sub>(<em>t</em>) = <em>m</em><span class="vec">a</span><sub>c</sub> = &minus;<span class="frac"><span><em>mv</em>&sup2;</span><span><em>R</em></span></span><span class="unit-vec">r</span>
+            </div>
+            <p class="fn-desc">
+              Cismi çembersel yörüngede tutmak için gereken net içe dönük kuvvettir &mdash; ip gerilmesi, kütleçekim, sürtünme veya eğimli yüzey tepkisi tarafından sağlanır.
+            </p>
+            <div class="fn-live-box">
+              <div class="fn-live-row">
+                <span>Büyüklük |F<sub>c</sub>|</span>
+                <strong class="mono text-f" id="fnForceLive">16.20 N</strong>
+              </div>
+              <div class="fn-live-row">
+                <span>G-Yükü (a<sub>c</sub> / g)</span>
+                <strong class="mono" id="fnGLoadLive">0.83 g</strong>
+              </div>
+            </div>
+            <canvas class="fn-mini-canvas" id="miniCanvasForce" height="68"></canvas>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Harmonic Projection & Oscilloscope -->
+    <section id="waves" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">03 &mdash; Harmonik İzdüşüm</p>
+            <h2 class="section-title">Çembersel Hareket Sinüs ve Kosinüs Dalgalarını Nasıl Üretir?</h2>
+          </div>
+          <p class="section-desc">
+            Düzgün çembersel hareketin bir eksen üzerindeki izdüşümü tam olarak Basit Harmonik Hareket verir. Hızdaki 90&deg; faz farkını ve ivmedeki 180&deg; terslenmeyi görmek için kanalları değiştirin.
+          </p>
+        </div>
+
+        <div class="card wave-card">
+          <div class="wave-toolbar">
+            <div class="wave-tabs" role="tablist" aria-label="Dalga formu görünüm modu">
+              <button class="wave-tab active" data-mode="pos" type="button" role="tab">Konum: x(t) ve y(t)</button>
+              <button class="wave-tab" data-mode="vel" type="button" role="tab">Hız: v<sub>x</sub> ve v<sub>y</sub> (+90&deg;)</button>
+              <button class="wave-tab" data-mode="acc" type="button" role="tab">İvme: a<sub>x</sub> ve a<sub>y</sub> (+180&deg;)</button>
+              <button class="wave-tab" data-mode="derivatives" type="button" role="tab">Normalize y, v<sub>y</sub>, a<sub>y</sub></button>
+            </div>
+            <div class="wave-legend" id="waveLegend">
+              <span class="legend-chip"><i class="dot dot-r"></i>y(t) = R sin(&theta;)</span>
+              <span class="legend-chip"><i class="dot dot-w"></i>x(t) = R cos(&theta;)</span>
+            </div>
+          </div>
+          <div class="wave-canvas-wrap">
+            <canvas id="waveCanvas" aria-label="Çembersel hareketten sinüs dalgasına osiloskop simülasyonu"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Interactive Experiments -->
+    <section id="experiments" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">04 &mdash; Fizik Deneyleri</p>
+            <h2 class="section-title">Etkileşimli Düşünce Deneyleri</h2>
+          </div>
+          <p class="section-desc">
+            Fiziksel sezginizi doğrudan sınayın: yörünge ortasında merkezcil ipi kesin ve eş merkezli yörüngelerde sabit açısal hız ile sabit çizgisel sürati karşılaştırın.
+          </p>
+        </div>
+
+        <div class="experiments-grid">
+          <!-- Experiment A: Cut the String -->
+          <div class="card exp-card">
+            <div class="exp-header">
+              <div>
+                <span class="fn-badge badge-a">Newton'un 1. Yasası</span>
+                <h3 class="exp-title">Teğetsel Fırlama (&ldquo;İpi Kes&rdquo;)</h3>
+              </div>
+              <div class="exp-actions">
+                <button id="cutTetherBtn" class="btn btn-danger btn-sm" type="button">İpi Kes</button>
+                <button id="resetTetherBtn" class="btn btn-secondary btn-sm" type="button">Yeniden Bağla</button>
+              </div>
+            </div>
+            <p class="exp-desc">
+              Merkezcil kuvvet <span class="mono">t<sub>0</sub></span> anında ortadan kalktığında cisim radyal olarak dışarı <strong>fırlamaz</strong> &mdash; o andaki <span class="mono">v(t<sub>0</sub>)</span> teğet hız vektörü boyunca düz bir çizgide ilerler.
+            </p>
+            <div class="exp-canvas-wrap">
+              <canvas id="tetherCanvas" aria-label="Teğetsel fırlama simülasyonu"></canvas>
+            </div>
+            <div class="exp-footer mono" id="tetherStatus">
+              Durum: Çembersel yörüngede bağlı &middot; F<sub>c</sub> etkin
+            </div>
+          </div>
+
+          <!-- Experiment B: Dual Orbit Comparator -->
+          <div class="card exp-card">
+            <div class="exp-header">
+              <div>
+                <span class="fn-badge badge-r">Ölçekleme Yasaları</span>
+                <h3 class="exp-title">Eş Merkezli Yörünge Karşılaştırıcı</h3>
+              </div>
+              <div class="exp-actions mode-switch" role="group" aria-label="Çift yörünge bağlama modu">
+                <button id="lockOmegaBtn" class="btn btn-primary btn-sm" type="button">&omega;<sub>1</sub>=&omega;<sub>2</sub> Sabitle</button>
+                <button id="lockSpeedBtn" class="btn btn-secondary btn-sm" type="button">v<sub>1</sub>=v<sub>2</sub> Sabitle</button>
+              </div>
+            </div>
+            <p class="exp-desc" id="dualOrbitDesc">
+              <strong>Katı Döner Tabla (&omega; sabit):</strong> Dış kütle (<span class="mono">R<sub>2</sub> = 2R<sub>1</sub></span>) her turu aynı periyotta tamamlar; bu yüzden çizgisel sürati ve merkezcil ivmesi <strong>2&times;</strong> daha büyüktür.
+            </p>
+            <div class="exp-canvas-wrap">
+              <canvas id="dualOrbitCanvas" aria-label="Çift yörünge karşılaştırma simülasyonu"></canvas>
+            </div>
+            <div class="exp-metrics-row">
+              <div class="ratio-item">
+                <span class="ratio-label">Sürat Oranı v<sub>2</sub> / v<sub>1</sub></span>
+                <strong class="mono text-v" id="ratioSpeed">2.00&times;</strong>
+              </div>
+              <div class="ratio-item">
+                <span class="ratio-label">İvme Oranı a<sub>2</sub> / a<sub>1</sub></span>
+                <strong class="mono text-a" id="ratioAccel">2.00&times;</strong>
+              </div>
+              <div class="ratio-item">
+                <span class="ratio-label">Periyot Oranı T<sub>2</sub> / T<sub>1</sub></span>
+                <strong class="mono text-r" id="ratioPeriod">1.00&times;</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Formula Instances & Worked Problems -->
+    <section id="problems" class="section">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="section-kicker">05 &mdash; Formül Örnekleri (8 Çözümlü Problem)</p>
+            <h2 class="section-title">Çözümlü Problemler ve Etkileşimli Formül Uygulamaları</h2>
+            <p class="section-desc">
+              Her problem yalnızca verilen fizik formülleri kullanılarak adım adım çözülür ve yanındaki canlı etkileşimli simülasyonla doğrulanır.
+            </p>
+          </div>
+          <button id="toggleAllProblemsBtn" class="btn btn-secondary btn-sm" type="button">Tüm 8 Problemi Göster</button>
+        </div>
+
+        <!-- Formula Reference Strip -->
+        <div class="formula-bank-bar" aria-label="Kullanılan temel formüller">
+          <span class="formula-bank-label">Kullanılan Formüller:</span>
+          <span class="formula-chip mono">F = m&middot;a</span>
+          <span class="formula-chip mono">F<sub>s</sub> = N&middot;k</span>
+          <span class="formula-chip mono">v = &radic;(k&middot;r&middot;g)</span>
+          <span class="formula-chip mono">v = &radic;(tan&alpha;&middot;r&middot;g)</span>
+          <span class="formula-chip mono">m&middot;g&middot;h = &frac12;m&middot;v&sup2;</span>
+          <span class="formula-chip mono">F<sub>m</sub> = mv&sup2;/r = m&omega;&sup2;r</span>
+        </div>
+
+        <!-- Problem Switcher Tabs -->
+        <div class="problem-tabs-bar" id="problemTabsBar" role="tablist" aria-label="Problem seçici">
+          <button class="problem-tab active" data-problem="p1" type="button" role="tab">01 &middot; Eğimli Viraj</button>
+          <button class="problem-tab" data-problem="p2" type="button" role="tab">02 &middot; Yatay Viraj</button>
+          <button class="problem-tab" data-problem="p3" type="button" role="tab">03 &middot; Masa &amp; İp</button>
+          <button class="problem-tab" data-problem="p4" type="button" role="tab">04 &middot; Dönen Çubuk</button>
+          <button class="problem-tab" data-problem="p5" type="button" role="tab">05 &middot; Dairesel Ray</button>
+          <button class="problem-tab" data-problem="p6" type="button" role="tab">06 &middot; Çukur &amp; Tepe</button>
+          <button class="problem-tab" data-problem="p7" type="button" role="tab">07 &middot; Sarkaç</button>
+          <button class="problem-tab" data-problem="p8" type="button" role="tab">08 &middot; Tekerlek</button>
+        </div>
+
+        <div class="problems-stack" id="problemsStack">
+          <!-- ==================== PROBLEM 1: Banked Curve ==================== -->
+          <article class="card problem-card is-active" id="problem-p1" data-problem="p1">
+            <div class="problem-content">
+              <div class="problem-top">
+                <span class="fn-badge badge-v">Örnek 01 &middot; Eğimli Viraj</span>
+                <span class="problem-formula-pill mono">v = &radic;(tan&alpha; &middot; r &middot; g)</span>
+              </div>
+
+              <h3 class="problem-title">Sürtünmesiz Eğimli Virajda Güvenli Geçiş Sürati</h3>
+
+              <div class="problem-statement">
+                <p>
+                  Eğrilik yarıçapı <strong>120 m</strong> olan eğimli virajdan bir aracın güvenle geçebilmesi için <u>en büyük</u> sürat <strong>30 m/s</strong>'dir.
+                </p>
+                <p>
+                  <strong>Buna göre, virajın eğimi (tan&alpha;) kaçtır?</strong>
+                  <span class="problem-note">(g = 10 m/s&sup2;, Sürtünme yoktur.)</span>
+                </p>
+              </div>
+
+              <div class="choice-grid" data-answer="C" data-explanation="tan&alpha; = 900 / 1200 = 3/4" role="group" aria-label="Soru 1 şıkları">
+                <button class="choice-btn" data-choice="A" type="button"><span class="choice-letter">A)</span><span class="frac"><span>1</span><span>3</span></span></button>
+                <button class="choice-btn" data-choice="B" type="button"><span class="choice-letter">B)</span><span class="frac"><span>1</span><span>2</span></span></button>
+                <button class="choice-btn" data-choice="C" type="button"><span class="choice-letter">C)</span><span class="frac"><span>3</span><span>4</span></span></button>
+                <button class="choice-btn" data-choice="D" type="button"><span class="choice-letter">D)</span><span class="frac"><span>&radic;3</span><span>2</span></span></button>
+                <button class="choice-btn" data-choice="E" type="button"><span class="choice-letter">E)</span><span class="frac"><span>1</span><span>4</span></span></button>
+              </div>
+              <div class="choice-feedback mono">Doğru cevap: <strong>C) 3/4</strong> &mdash; Kendinizi test etmek için bir şıkkı tıklayın.</div>
+
+              <div class="solution-box">
+                <div class="solution-head">
+                  <strong>Adım Adım Çözüm</strong>
+                  <span class="mono solution-result">tan&alpha; = 3/4 = 0.75</span>
+                </div>
+                <ol class="solution-steps">
+                  <li><strong>Verilenler:</strong> <span class="mono">r = 120 m</span>, <span class="mono">v = 30 m/s</span>, <span class="mono">g = 10 m/s&sup2;</span></li>
+                  <li><strong>Formül:</strong> <span class="mono">&radic;(tan&alpha; &middot; r &middot; g) = v</span></li>
+                  <li><strong>Yerine koyalım:</strong> <span class="mono">&radic;(tan&alpha; &middot; 120 &middot; 10) = 30 &rArr; &radic;(1200 &middot; tan&alpha;) = 30</span></li>
+                  <li><strong>Karesini alalım:</strong> <span class="mono">1200 &middot; tan&alpha; = 900</span></li>
+                  <li><strong>Sonuç:</strong> <span class="mono">tan&alpha; = 900 / 1200 = <strong>3/4</strong> (&alpha; &approx; 36.9&deg;)</span></li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="problem-sim">
+              <div class="problem-sim-head">
+                <span class="panel-title" style="margin:0;">Canlı Formül Simülasyonu</span>
+                <button id="p1ResetBtn" class="btn btn-secondary btn-sm" type="button">Soru Değerlerine Dön</button>
+              </div>
+              <div class="problem-canvas-wrap">
+                <canvas id="p1BankedCanvas" aria-label="Eğimli viraj simülasyonu"></canvas>
+              </div>
+              <div class="problem-readout-bar">
+                <div class="readout-pill"><span>Hesaplanan Sürat <em>v</em></span><strong class="mono text-v" id="p1CalcV">30.00 m/s</strong></div>
+                <div class="readout-pill"><span>Eğim Açısı &alpha;</span><strong class="mono text-w" id="p1CalcDeg">36.9&deg;</strong></div>
+                <div class="readout-pill"><span>Merkezcil İvme a<sub>c</sub></span><strong class="mono text-a" id="p1CalcAc">7.50 m/s&sup2;</strong></div>
+              </div>
+              <div class="problem-controls">
+                <div class="control-row">
+                  <div class="control-header"><label for="p1RadiusSlider">Eğrilik Yarıçapı (<em>r</em>)</label><span class="mono control-value" id="p1RadiusVal">120 m</span></div>
+                  <input id="p1RadiusSlider" type="range" min="20" max="240" step="5" value="120" />
+                </div>
+                <div class="control-row">
+                  <div class="control-header"><label for="p1TanSlider">Viraj Eğimi (tan&alpha;)</label><span class="mono control-value" id="p1TanVal">0.75 (3/4)</span></div>
+                  <input id="p1TanSlider" type="range" min="0.10" max="1.50" step="0.01" value="0.75" />
+                </div>
+                <div class="control-row">
+                  <div class="control-header"><label for="p1GravitySlider">Yerçekimi İvmesi (<em>g</em>)</label><span class="mono control-value" id="p1GravityVal">10.0 m/s&sup2;</span></div>
+                  <input id="p1GravitySlider" type="range" min="1.6" max="20.0" step="0.2" value="10.0" />
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== PROBLEM 2: Flat Turn Safety ==================== -->
+          <article class="card problem-card" id="problem-p2" data-problem="p2">
+            <div class="problem-content">
+              <div class="problem-top">
+                <span class="fn-badge badge-w">Örnek 02 &middot; Yatay Viraj</span>
+                <span class="problem-formula-pill mono">v = &radic;(k &middot; r &middot; g)</span>
+              </div>
+
+              <h3 class="problem-title">Yatay Virajda Güvenli Geçiş Hangi Büyüklüğe Bağlı Değildir?</h3>
+
+              <div class="problem-statement">
+                <p>
+                  <strong>m</strong> kütleli bir yarış otomobili <strong>r</strong> yarıçaplı yatay viraja <strong>v</strong> çizgisel süratiyle giriyor.
+                </p>
+                <p>
+                  <strong>Aracın virajı güvenli bir şekilde geçebilmesi aşağıdaki büyüklüklerden hangisine bağlı <u>değildir</u>?</strong>
+                </p>
+              </div>
+
+              <div class="choice-grid choice-grid-list" data-answer="B" data-explanation="v = &radic;(k&middot;r&middot;g) formülünde kütle (m) sadeleşir ve yer almaz" role="group" aria-label="Soru 2 şıkları">
+                <button class="choice-btn choice-btn-left" data-choice="A" type="button"><span class="choice-letter">A)</span> Aracın hızına (v)</button>
+                <button class="choice-btn choice-btn-left" data-choice="B" type="button"><span class="choice-letter">B)</span> Aracın kütlesine (m)</button>
+                <button class="choice-btn choice-btn-left" data-choice="C" type="button"><span class="choice-letter">C)</span> Yörünge yarıçapına (r)</button>
+                <button class="choice-btn choice-btn-left" data-choice="D" type="button"><span class="choice-letter">D)</span> Yer çekimi ivmesine (g)</button>
+                <button class="choice-btn choice-btn-left" data-choice="E" type="button"><span class="choice-letter">E)</span> Araçla yol arasındaki sürtünme katsayısına (k)</button>
+              </div>
+              <div class="choice-feedback mono">Doğru cevap: <strong>B) Aracın kütlesine (m)</strong> &mdash; Şıkları tıklayarak test edin.</div>
+
+              <div class="solution-box">
+                <div class="solution-head">
+                  <strong>Adım Adım Çözüm</strong>
+                  <span class="mono solution-result">B) Kütleye (m) bağlı değildir</span>
+                </div>
+                <ol class="solution-steps">
+                  <li><strong>Sürtünme ve merkezcil kuvvet:</strong> Yatay virajda güvenle dönmek için <span class="mono">F<sub>s</sub> &ge; F<sub>merkezcil</sub></span> olmalıdır.</li>
+                  <li><strong>Verilen formülleri yazalım:</strong> <span class="mono">F<sub>s</sub> = N &middot; k = (m &middot; g) &middot; k</span> ve <span class="mono">F<sub>merkezcil</sub> = m &middot; v&sup2; / r</span></li>
+                  <li><strong>Eşitsizliği kuralım:</strong> <span class="mono">k &middot; m &middot; g &ge; m &middot; v&sup2; / r</span></li>
+                  <li><strong>Kütle sadeleşir:</strong> İki taraftaki <span class="mono">m</span> sadeleşir &rArr; <span class="mono">v &le; &radic;(k &middot; r &middot; g)</span></li>
+                  <li><strong>Sonuç:</strong> Koşul yalnızca <span class="mono">v, r, g, k</span> değerlerine bağlıdır; <strong>aracın kütlesi (m)</strong> sonucu etkilemez!</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="problem-sim">
+              <div class="problem-sim-head">
+                <span class="panel-title" style="margin:0;">Canlı Viraj &amp; Kütle Bağımsızlığı Testi</span>
+                <button id="p2ResetBtn" class="btn btn-secondary btn-sm" type="button">Sıfırla</button>
+              </div>
+              <div class="problem-canvas-wrap">
+                <canvas id="p2FlatTurnCanvas" aria-label="Yatay viraj simülasyonu"></canvas>
+              </div>
+              <div class="problem-readout-bar">
+                <div class="readout-pill"><span>Maks. Güvenli Hız</span><strong class="mono text-v" id="p2Vmax">20.0 m/s</strong></div>
+                <div class="readout-pill"><span>F<sub>s</sub> / F<sub>m</sub></span><strong class="mono text-r" id="p2Forces">8000 / 6480 N</strong></div>
+                <div class="readout-pill"><span>Durum</span><strong class="mono text-v" id="p2Status">GÜVENLİ</strong></div>
+              </div>
+              <div class="problem-controls">
+                <div class="control-row">
+                  <div class="control-header"><label for="p2MassSlider">Araç Kütlesi (<em>m</em>) &mdash; Değiştirip test edin!</label><span class="mono control-value" id="p2MassVal">1000 kg</span></div>
+                  <input id="p2MassSlider" type="range" min="400" max="3000" step="100" value="1000" />
+                </div>
+                <div class="control-row">
+                  <div class="control-header"><label for="p2SpeedSlider">Araç Sürati (<em>v</em>)</label><span class="mono control-value" id="p2SpeedVal">18.0 m/s</span></div>
+                  <input id="p2SpeedSlider" type="range" min="5" max="35" step="0.5" value="18" />
+                </div>
+                <div class="control-row">
+                  <div class="control-header"><label for="p2KSlider">Sürtünme Katsayısı (<em>k</em>)</label><span class="mono control-value" id="p2KVal">0.80</span></div>
+                  <input id="p2KSlider" type="range" min="0.20" max="1.20" step="0.05" value="0.80" />
+                </div>
+                <div class="control-row">
+                  <div class="control-header"><label for="p2RSlider">Viraj Yarıçapı (<em>r</em>)</label><span class="mono control-value" id="p2RVal">50 m</span></div>
+                  <input id="p2RSlider" type="range" min="20" max="120" step="5" value="50" />
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== PROBLEM 3: Table Hole & Friction ==================== -->
+          <article class="card problem-card" id="problem-p3" data-problem="p3">
+            <div class="problem-content">
+              <div class="problem-top">
+                <span class="fn-badge badge-r">Örnek 03 &middot; Masa &amp; İp Sistemi</span>
+                <span class="problem-formula-pill mono">F = ma &middot; F<sub>s</sub> = Nk &middot; F<sub>m</sub> = mv&sup2;/r</span>
+              </div>
+
+              <h3 class="problem-title">Sürtünmeli Masada İple Bağlı Cisimlerin En Küçük Sürati</h3>
+
+              <div class="problem-statement">
+                <p>
+                  Sürtünme katsayısının <strong>k = 0,4</strong> olduğu masanın ortasındaki delikten geçen ipin uçlarına <strong>m<sub>1</sub> = 2 kg</strong> (asılı) ve <strong>m<sub>2</sub> = 1 kg</strong> (masa üstünde) kütleli cisimler bağlanmıştır.
+                </p>
+                <p>
+                  <strong>m<sub>2</sub> kütleli cismin r = 1 m yarıçaplı yörüngede düzgün dairesel hareket yapabilmesi için çizgisel sürati <u>en az</u> kaç m/s olmalıdır?</strong>
+                  <span class="problem-note">(g = 10 m/s&sup2;)</span>
+                </p>
+              </div>
+
+              <div class="choice-grid" data-answer="C" data-explanation="T &minus; F_s = 20 &minus; 4 = 16 N = m_2&middot;v&sup2;/r &rArr; v = 4 m/s" role="group" aria-label="Soru 3 şıkları">
+                <button class="choice-btn" data-choice="A" type="button"><span class="choice-letter">A)</span> 2</button>
+                <button class="choice-btn" data-choice="B" type="button"><span class="choice-letter">B)</span> 3</button>
+                <button class="choice-btn" data-choice="C" type="button"><span class="choice-letter">C)</span> 4</button>
+                <button class="choice-btn" data-choice="D" type="button"><span class="choice-letter">D)</span> 5</button>
+                <button class="choice-btn" data-choice="E" type="button"><span class="choice-letter">E)</span> 6</button>
+              </div>
+              <div class="choice-feedback mono">Doğru cevap: <strong>C) 4 m/s</strong> &mdash; Şıkları tıklayarak test edin.</div>
+
+              <div class="solution-box">
+                <div class="solution-head">
+                  <strong>Adım Adım Çözüm</strong>
+                  <span class="mono solution-result">v<sub>min</sub> = 4 m/s</span>
+                </div>
+                <ol class="solution-steps">
+                  <li><strong>İp gerilmesi (F = m&middot;a):</strong> Asılı m<sub>1</sub> dengede olduğundan <span class="mono">T = m<sub>1</sub>&middot;g = 2 &middot; 10 = 20 N</span>.</li>
+                  <li><strong>Sürtünme kuvveti (F<sub>s</sub> = N&middot;k):</strong> <span class="mono">N = m<sub>2</sub>&middot;g = 1 &middot; 10 = 10 N</span> &rArr; <span class="mono">F<sub>s</sub> = 10 &middot; 0.4 = 4 N</span>.</li>
+                  <li><strong>En küçük sürat koşulu:</strong> Cisim merkeze doğru çekilme sınırındadır; sürtünme dışa doğru etki ederek ipi azaltır: <span class="mono">F<sub>merkezcil</sub> = T &minus; F<sub>s</sub> = 20 &minus; 4 = 16 N</span>.</li>
+                  <li><strong>Merkezcil kuvvet formülü:</strong> <span class="mono">F<sub>merkezcil</sub> = m<sub>2</sub> &middot; v&sup2; / r</span> &rArr; <span class="mono">16 = 1 &middot; v&sup2; / 1</span>.</li>
+                  <li><strong>Sonuç:</strong> <span class="mono">v&sup2; = 16 &rArr; <strong>v = 4 m/s</strong></span>.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="problem-sim">
+              <div class="problem-sim-head">
+                <span class="panel-title" style="margin:0;">Canlı Masa &amp; İp Simülasyonu</span>
+                <button id="p3ResetBtn" class="btn btn-secondary btn-sm" type="button">Soru Değerlerine Dön</button>
+              </div>
+              <div class="problem-canvas-wrap">
+                <canvas id="p3TableCanvas" aria-label="Masa üzerindeki dönen kütle simülasyonu"></canvas>
+              </div>
+              <div class="problem-readout-bar">
+                <div class="readout-pill"><span>İp T / Sürtünme F<sub>s</sub></span><strong class="mono text-r" id="p3TFs">20.0 / 4.0 N</strong></div>
+                <div class="readout-pill"><span>En Küçük Sürat v<sub>min</sub></span><strong class="mono text-v" id="p3Vmin">4.00 m/s</strong></div>
+                <div class="readout-pill"><span>En Büyük Sürat v<sub>maks</sub></span><strong class="mono text-w" id="p3Vmax">4.90 m/s</strong></div>
+              </div>
+              <div class="problem-controls">
+                <div class="control-row">
+                  <div class="control-header"><label for="p3M1Slider">Asılı Kütle (<em>m</em><sub>1</sub>)</label><span class="mono control-value" id="p3M1Val">2.0 kg</span></div>
+                  <input id="p3M1Slider" type="range" min="0.5" max="5.0" step="0.5" value="2.0" />
+                </div>
+                <div class="control-row">
+                  <div class="control-header"><label for="p3M2Slider">Dönen Kütle (<em>m</em><sub>2</sub>)</label><span class="mono control-value" id="p3M2Val">1.0 kg</span></div>
+                  <input id="p3M2Slider" type="range" min="0.5" max="3.0" step="0.5" value="1.0" />
+                </div>
+                <div class="control-row">
+                  <div class="control-header"><label for="p3KSlider">Sürtünme Katsayısı (<em>k</em>)</label><span class="mono control-value" id="p3KVal">0.40</span></div>
+                  <input id="p3KSlider" type="range" min="0.0" max="0.9" step="0.05" value="0.40" />
+                </div>
+                <div class="control-row">
+                  <div class="control-header"><label for="p3RSlider">Yörünge Yarıçapı (<em>r</em>)</label><span class="mono control-value" id="p3RVal">1.0 m</span></div>
+                  <input id="p3RSlider" type="range" min="0.5" max="3.0" step="0.25" value="1.0" />
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== PROBLEM 4: Rotating Rod ==================== -->
+          <article class="card problem-card" id="problem-p4" data-problem="p4">
+            <div class="problem-content">
+              <div class="problem-top">
+                <span class="fn-badge badge-f">Örnek 04 &middot; Eşit Bölmeli Çubuk</span>
+                <span class="problem-formula-pill mono">F<sub>merkezcil</sub> = m &middot; &omega;&sup2; &middot; r</span>
+              </div>
+
+              <h3 class="problem-title">Eşit Merkezcil Kuvvetler İçin Dönme Ekseni</h3>
+
+              <div class="problem-statement">
+                <p>
+                  Ağırlığı önemsiz 5 eşit bölmeli (<strong>K, L, M, N</strong> işaretli) çubuğun sol ucuna <strong>3m</strong>, sağ ucuna <strong>2m</strong> kütleli cisimler sabitlenmiştir.
+                </p>
+                <p>
+                  <strong>Kütlelere etkiyen merkezcil kuvvetlerin eşit büyüklükte olabilmesi için cisim nereden geçen düşey eksen etrafında döndürülmelidir?</strong>
+                </p>
+              </div>
+
+              <div class="choice-grid choice-grid-list" data-answer="C" data-explanation="3m&middot;&omega;&sup2;&middot;r_1 = 2m&middot;&omega;&sup2;&middot;r_2 &rArr; r_1 = 2, r_2 = 3 birim (L noktası)" role="group" aria-label="Soru 4 şıkları">
+                <button class="choice-btn choice-btn-left" data-choice="A" type="button"><span class="choice-letter">A)</span> K noktası</button>
+                <button class="choice-btn choice-btn-left" data-choice="B" type="button"><span class="choice-letter">B)</span> K &ndash; L arası</button>
+                <button class="choice-btn choice-btn-left" data-choice="C" type="button"><span class="choice-letter">C)</span> L noktası</button>
+                <button class="choice-btn choice-btn-left" data-choice="D" type="button"><span class="choice-letter">D)</span> L &ndash; M arası</button>
+                <button class="choice-btn choice-btn-left" data-choice="E" type="button"><span class="choice-letter">E)</span> M noktası</button>
+              </div>
+              <div class="choice-feedback mono">Doğru cevap: <strong>C) L noktası</strong> &mdash; Şıkları tıklayarak test edin.</div>
+
+              <div class="solution-box">
+                <div class="solution-head">
+                  <strong>Adım Adım Çözüm</strong>
+                  <span class="mono solution-result">C) L noktası (r<sub>1</sub>=2, r<sub>2</sub>=3)</span>
+                </div>
+                <ol class="solution-steps">
+                  <li><strong>Ortak açısal hız:</strong> İki kütle aynı katı çubuğa sabitlendiğinden aynı <span class="mono">&omega;</span> açısal hızıyla döner.</li>
+                  <li><strong>Merkezcil kuvvet formülü:</strong> <span class="mono">F<sub>merkezcil</sub> = m &middot; &omega;&sup2; &middot; r</span></li>
+                  <li><strong>Eşitlik koşulu:</strong> <span class="mono">F<sub>1</sub> = F<sub>2</sub> &rArr; (3m)&middot;&omega;&sup2;&middot;r<sub>1</sub> = (2m)&middot;&omega;&sup2;&middot;r<sub>2</sub></span></li>
+                  <li><strong>Sadeleştirme:</strong> <span class="mono">3r<sub>1</sub> = 2r<sub>2</sub></span> ve toplam boy <span class="mono">r<sub>1</sub> + r<sub>2</sub> = 5</span> bölme.</li>
+                  <li><strong>Sonuç:</strong> <span class="mono">r<sub>1</sub> = 2</span> bölme, <span class="mono">r<sub>2</sub> = 3</span> bölme &rArr; 3m'den 2 bölme uzaklıktaki <strong>L noktası</strong>!</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="problem-sim">
+              <div class="problem-sim-head">
+                <span class="panel-title" style="margin:0;">Canlı Dönme Ekseni Simülasyonu</span>
+                <div class="pivot-btn-group" id="p4PivotGroup" role="group" aria-label="Dönme ekseni seç">
+                  <button class="speed-btn" data-pivot="1" type="button">K</button>
+                  <button class="speed-btn" data-pivot="1.5" type="button">K-L</button>
+                  <button class="speed-btn active" data-pivot="2" type="button">L</button>
+                  <button class="speed-btn" data-pivot="2.5" type="button">L-M</button>
+                  <button class="speed-btn" data-pivot="3" type="button">M</button>
+                </div>
+              </div>
+              <div class="problem-canvas-wrap">
+                <canvas id="p4RodCanvas" aria-label="Dönen çubuk merkezcil kuvvet simülasyonu"></canvas>
+              </div>
+              <div class="problem-readout-bar">
+                <div class="readout-pill"><span>F<sub>1</sub> (3m kütlesi)</span><strong class="mono text-r" id="p4F1">6.0 m&omega;&sup2;</strong></div>
+                <div class="readout-pill"><span>F<sub>2</sub> (2m kütlesi)</span><strong class="mono text-v" id="p4F2">6.0 m&omega;&sup2;</strong></div>
+                <div class="readout-pill"><span>Denge Durumu</span><strong class="mono text-v" id="p4Eq">EŞİT (F<sub>1</sub>=F<sub>2</sub>)</strong></div>
+              </div>
+              <div class="problem-controls">
+                <div class="control-row">
+                  <div class="control-header"><label for="p4PivotSlider">Eksen Konumu (3m'den uzaklık <em>r</em><sub>1</sub>)</label><span class="mono control-value" id="p4PivotVal">2.00 birim (L)</span></div>
+                  <input id="p4PivotSlider" type="range" min="0.5" max="4.5" step="0.1" value="2.0" />
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== PROBLEM 5: Circular Loop Bottom L ==================== -->
+          <article class="card problem-card" id="problem-p5" data-problem="p5">
+            <div class="problem-content">
+              <div class="problem-top">
+                <span class="fn-badge badge-a">Örnek 05 &middot; Dairesel Ray</span>
+                <span class="problem-formula-pill mono">mgh = &frac12;mv&sup2; &middot; F<sub>m</sub> = mv&sup2;/r</span>
+              </div>
+
+              <h3 class="problem-title">Dairesel Rayın En Alt L Noktasındaki Tepki Kuvveti</h3>
+
+              <div class="problem-statement">
+                <p>
+                  Sürtünmesiz ray sisteminde, çemberin tepe hizasında (<span class="mono">h = 2r</span>) bulunan <strong>K</strong> noktasından serbest bırakılan <strong>m</strong> kütleli cisim dairesel yörüngeye giriyor.
+                </p>
+                <p>
+                  <strong>Buna göre cisim dairesel yörüngenin L noktasından geçerken rayın cisme uyguladığı tepki kuvveti kaç mg'dir?</strong>
+                  <span class="problem-note">(Sürtünme yoktur.)</span>
+                </p>
+              </div>
+
+              <div class="choice-grid" data-answer="E" data-explanation="v&sup2; = 4gr &rArr; N = mg + mv&sup2;/r = mg + 4mg = 5mg" role="group" aria-label="Soru 5 şıkları">
+                <button class="choice-btn" data-choice="A" type="button"><span class="choice-letter">A)</span> 1</button>
+                <button class="choice-btn" data-choice="B" type="button"><span class="choice-letter">B)</span> 2</button>
+                <button class="choice-btn" data-choice="C" type="button"><span class="choice-letter">C)</span> 3</button>
+                <button class="choice-btn" data-choice="D" type="button"><span class="choice-letter">D)</span> 4</button>
+                <button class="choice-btn" data-choice="E" type="button"><span class="choice-letter">E)</span> 5</button>
+              </div>
+              <div class="choice-feedback mono">Doğru cevap: <strong>E) 5 mg</strong> &mdash; Şıkları tıklayarak test edin.</div>
+
+              <div class="solution-box">
+                <div class="solution-head">
+                  <strong>Adım Adım Çözüm</strong>
+                  <span class="mono solution-result">N<sub>L</sub> = 5 mg</span>
+                </div>
+                <ol class="solution-steps">
+                  <li><strong>Yükseklik:</strong> K noktası çemberin en üstüyle aynı hizadadır &rArr; <span class="mono">h = 2r</span>.</li>
+                  <li><strong>Enerjinin korunumu:</strong> <span class="mono">m &middot; g &middot; (2r) = &frac12; &middot; m &middot; v&sup2; &rArr; v&sup2; = 4gr</span>.</li>
+                  <li><strong>L noktasında net kuvvet:</strong> Merkeze (yukarı) doğru net kuvvet <span class="mono">N &minus; mg = F<sub>merkezcil</sub></span>.</li>
+                  <li><strong>Merkezcil kuvvet:</strong> <span class="mono">F<sub>merkezcil</sub> = m &middot; v&sup2; / r = m &middot; (4gr) / r = 4mg</span>.</li>
+                  <li><strong>Sonuç:</strong> <span class="mono">N &minus; mg = 4mg &rArr; <strong>N = 5 mg</strong></span>.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="problem-sim">
+              <div class="problem-sim-head">
+                <span class="panel-title" style="margin:0;">Canlı Enerji &amp; Ray Simülasyonu</span>
+                <button id="p5ResetBtn" class="btn btn-secondary btn-sm" type="button">Soru Değerine Dön (h=2r)</button>
+              </div>
+              <div class="problem-canvas-wrap">
+                <canvas id="p5LoopCanvas" aria-label="Dairesel ray K-L simülasyonu"></canvas>
+              </div>
+              <div class="problem-readout-bar">
+                <div class="readout-pill"><span>Bırakma Yüksekliği h</span><strong class="mono text-w" id="p5HVal">2.0 r</strong></div>
+                <div class="readout-pill"><span>Merkezcil F<sub>m</sub> (L)</span><strong class="mono text-a" id="p5FcVal">4.0 mg</strong></div>
+                <div class="readout-pill"><span>Ray Tepkisi N<sub>L</sub></span><strong class="mono text-v" id="p5NVal">5.0 mg</strong></div>
+              </div>
+              <div class="problem-controls">
+                <div class="control-row">
+                  <div class="control-header"><label for="p5HSlider">K Noktası Yüksekliği (<em>h / r</em>)</label><span class="mono control-value" id="p5HSliderVal">2.0 r</span></div>
+                  <input id="p5HSlider" type="range" min="0.5" max="3.5" step="0.1" value="2.0" />
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== PROBLEM 6: Valley K & Hill L Ratio ==================== -->
+          <article class="card problem-card" id="problem-p6" data-problem="p6">
+            <div class="problem-content">
+              <div class="problem-top">
+                <span class="fn-badge badge-a">Örnek 06 &middot; Çukur &amp; Tepe Rayı</span>
+                <span class="problem-formula-pill mono">mgh = &frac12;mv&sup2; &middot; F<sub>m</sub> = mv&sup2;/r</span>
+              </div>
+
+              <h3 class="problem-title">Çukur (K) ve Tepe (L) Noktalarındaki Tepki Kuvvetleri Oranı</h3>
+
+              <div class="problem-statement">
+                <p>
+                  Sürtünmesiz ray sisteminde <strong>X</strong> noktasından serbest bırakılan cisim (O<sub>1</sub> ve L hizasından <strong>r</strong> kadar yukarıda), eğrilik yarıçapı <strong>3r</strong> olan çukur <strong>K</strong> ve tepe <strong>L</strong> noktalarından geçiyor.
+                </p>
+                <p>
+                  <strong>Rayda oluşan tepki kuvvetleri N<sub>K</sub> ve N<sub>L</sub> olduğuna göre N<sub>K</sub> / N<sub>L</sub> oranı kaçtır?</strong>
+                </p>
+              </div>
+
+              <div class="choice-grid" data-answer="D" data-explanation="N_K = (11/3)mg ve N_L = (1/3)mg &rArr; N_K / N_L = 11" role="group" aria-label="Soru 6 şıkları">
+                <button class="choice-btn" data-choice="A" type="button"><span class="choice-letter">A)</span> 5</button>
+                <button class="choice-btn" data-choice="B" type="button"><span class="choice-letter">B)</span> 7</button>
+                <button class="choice-btn" data-choice="C" type="button"><span class="choice-letter">C)</span> 9</button>
+                <button class="choice-btn" data-choice="D" type="button"><span class="choice-letter">D)</span> 11</button>
+                <button class="choice-btn" data-choice="E" type="button"><span class="choice-letter">E)</span> 13</button>
+              </div>
+              <div class="choice-feedback mono">Doğru cevap: <strong>D) 11</strong> &mdash; Şıkları tıklayarak test edin.</div>
+
+              <div class="solution-box">
+                <div class="solution-head">
+                  <strong>Adım Adım Çözüm</strong>
+                  <span class="mono solution-result">N<sub>K</sub> / N<sub>L</sub> = 11</span>
+                </div>
+                <ol class="solution-steps">
+                  <li><strong>K noktası (h<sub>K</sub> = r + 3r = 4r, R = 3r):</strong> Enerji korunumundan <span class="mono">mg(4r) = &frac12;mv<sub>K</sub>&sup2; &rArr; v<sub>K</sub>&sup2; = 8gr</span>.</li>
+                  <li><strong>K'da tepki kuvveti:</strong> <span class="mono">N<sub>K</sub> &minus; mg = mv<sub>K</sub>&sup2; / (3r) = (8/3)mg &rArr; N<sub>K</sub> = (11/3)mg</span>.</li>
+                  <li><strong>L noktası (h<sub>L</sub> = r, R = 3r):</strong> Enerji korunumundan <span class="mono">mg(r) = &frac12;mv<sub>L</sub>&sup2; &rArr; v<sub>L</sub>&sup2; = 2gr</span>.</li>
+                  <li><strong>L'de tepki kuvveti (merkez aşağıda O<sub>2</sub>):</strong> <span class="mono">mg &minus; N<sub>L</sub> = mv<sub>L</sub>&sup2; / (3r) = (2/3)mg &rArr; N<sub>L</sub> = (1/3)mg</span>.</li>
+                  <li><strong>Oran:</strong> <span class="mono">N<sub>K</sub> / N<sub>L</sub> = (11/3 mg) / (1/3 mg) = <strong>11</strong></span>.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="problem-sim">
+              <div class="problem-sim-head">
+                <span class="panel-title" style="margin:0;">Canlı Çukur &amp; Tepe Simülasyonu</span>
+                <button id="p6ResetBtn" class="btn btn-secondary btn-sm" type="button">Soru Değerine Dön (h<sub>X</sub>=1r)</button>
+              </div>
+              <div class="problem-canvas-wrap">
+                <canvas id="p6TrackCanvas" aria-label="Çukur K ve Tepe L ray simülasyonu"></canvas>
+              </div>
+              <div class="problem-readout-bar">
+                <div class="readout-pill"><span>N<sub>K</sub> (Çukur)</span><strong class="mono text-r" id="p6NK">3.67 mg (11/3)</strong></div>
+                <div class="readout-pill"><span>N<sub>L</sub> (Tepe)</span><strong class="mono text-w" id="p6NL">0.33 mg (1/3)</strong></div>
+                <div class="readout-pill"><span>N<sub>K</sub> / N<sub>L</sub> Oranı</span><strong class="mono text-v" id="p6Ratio">11.00</strong></div>
+              </div>
+              <div class="problem-controls">
+                <div class="control-row">
+                  <div class="control-header"><label for="p6HxSlider">X'in L Hizasından Yüksekliği (<em>h<sub>X</sub> / r</em>)</label><span class="mono control-value" id="p6HxVal">1.00 r</span></div>
+                  <input id="p6HxSlider" type="range" min="0.2" max="1.4" step="0.05" value="1.0" />
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== PROBLEM 7: Pendulum Tension ==================== -->
+          <article class="card problem-card" id="problem-p7" data-problem="p7">
+            <div class="problem-content">
+              <div class="problem-top">
+                <span class="fn-badge badge-f">Örnek 07 &middot; Basit Sarkaç</span>
+                <span class="problem-formula-pill mono">mgh = &frac12;mv&sup2; &middot; F<sub>m</sub> = mv&sup2;/&ell;</span>
+              </div>
+
+              <h3 class="problem-title">37&deg; Açıdan Bırakılan Sarkaçta En Alt Noktadaki İp Gerilmesi</h3>
+
+              <div class="problem-statement">
+                <p>
+                  İpin ucuna bağlı <strong>m = 2 kg</strong> kütleli cisim düşeyle <strong>37&deg;</strong> açı yapan <strong>K</strong> noktasından serbest bırakılıyor.
+                </p>
+                <p>
+                  <strong>Buna göre cisim en alt L noktasından geçerken ipte oluşan gerilme kuvveti kaç N olur?</strong>
+                  <span class="problem-note">(g = 10 m/s&sup2;, sin 37&deg; = 0,6; cos 37&deg; = 0,8; sürtünme önemsizdir. İp boyu &ell; sonuçta sadeleşir!)</span>
+                </p>
+              </div>
+
+              <div class="choice-grid" data-answer="E" data-explanation="h = 0.2&ell; &rArr; F_m = 0.4mg = 8 N &rArr; T = mg + F_m = 20 + 8 = 28 N" role="group" aria-label="Soru 7 şıkları">
+                <button class="choice-btn" data-choice="A" type="button"><span class="choice-letter">A)</span> 12</button>
+                <button class="choice-btn" data-choice="B" type="button"><span class="choice-letter">B)</span> 16</button>
+                <button class="choice-btn" data-choice="C" type="button"><span class="choice-letter">C)</span> 20</button>
+                <button class="choice-btn" data-choice="D" type="button"><span class="choice-letter">D)</span> 24</button>
+                <button class="choice-btn" data-choice="E" type="button"><span class="choice-letter">E)</span> 28</button>
+              </div>
+              <div class="choice-feedback mono">Doğru cevap: <strong>E) 28 N</strong> &mdash; Şıkları tıklayarak test edin.</div>
+
+              <div class="solution-box">
+                <div class="solution-head">
+                  <strong>Adım Adım Çözüm</strong>
+                  <span class="mono solution-result">T<sub>L</sub> = 28 N</span>
+                </div>
+                <ol class="solution-steps">
+                  <li><strong>Düşey yükseklik farkı:</strong> <span class="mono">h = &ell; &minus; &ell;&middot;cos 37&deg; = &ell;(1 &minus; 0.8) = 0.2&ell;</span>.</li>
+                  <li><strong>Enerjinin korunumu:</strong> <span class="mono">m&middot;g&middot;(0.2&ell;) = &frac12;&middot;m&middot;v&sup2; &rArr; v&sup2; = 0.4g&ell;</span>.</li>
+                  <li><strong>Merkezcil kuvvet:</strong> <span class="mono">F<sub>merkezcil</sub> = m&middot;v&sup2; / &ell; = m&middot;(0.4g&ell;) / &ell; = 0.4mg</span> (&ell; sadeleşir!).</li>
+                  <li><strong>L noktasında net kuvvet:</strong> <span class="mono">T &minus; mg = F<sub>merkezcil</sub> &rArr; T = mg + 0.4mg = 1.4mg</span>.</li>
+                  <li><strong>Sonuç (m = 2 kg, g = 10):</strong> <span class="mono">T = 1.4 &middot; 2 &middot; 10 = <strong>28 N</strong></span>.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="problem-sim">
+              <div class="problem-sim-head">
+                <span class="panel-title" style="margin:0;">Canlı Sarkaç Simülasyonu</span>
+                <button id="p7ResetBtn" class="btn btn-secondary btn-sm" type="button">Soru Değerlerine Dön</button>
+              </div>
+              <div class="problem-canvas-wrap">
+                <canvas id="p7PendulumCanvas" aria-label="Basit sarkaç ip gerilmesi simülasyonu"></canvas>
+              </div>
+              <div class="problem-readout-bar">
+                <div class="readout-pill"><span>Ağırlık mg</span><strong class="mono text-w" id="p7Mg">20.0 N</strong></div>
+                <div class="readout-pill"><span>L'de F<sub>merkezcil</sub></span><strong class="mono text-a" id="p7Fc">8.0 N</strong></div>
+                <div class="readout-pill"><span>L'de İp Gerilmesi T</span><strong class="mono text-v" id="p7T">28.0 N</strong></div>
+              </div>
+              <div class="problem-controls">
+                <div class="control-row">
+                  <div class="control-header"><label for="p7AngleSlider">Bırakma Açısı (&theta;<sub>0</sub>)</label><span class="mono control-value" id="p7AngleVal">37&deg;</span></div>
+                  <input id="p7AngleSlider" type="range" min="10" max="90" step="1" value="37" />
+                </div>
+                <div class="control-row">
+                  <div class="control-header"><label for="p7MassSlider">Kütle (<em>m</em>)</label><span class="mono control-value" id="p7MassVal">2.0 kg</span></div>
+                  <input id="p7MassSlider" type="range" min="0.5" max="6.0" step="0.5" value="2.0" />
+                </div>
+                <div class="control-row">
+                  <div class="control-header"><label for="p7LenSlider">İp Boyu (&ell;) &mdash; T'nin değişmediğini görün!</label><span class="mono control-value" id="p7LenVal">5.0 m</span></div>
+                  <input id="p7LenSlider" type="range" min="1.0" max="8.0" step="0.5" value="5.0" />
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== PROBLEM 8: Rolling Wheel ==================== -->
+          <article class="card problem-card" id="problem-p8" data-problem="p8">
+            <div class="problem-content">
+              <div class="problem-top">
+                <span class="fn-badge badge-r">Örnek 08 &middot; Dönerek Öteleme</span>
+                <span class="problem-formula-pill mono">v<sub>B</sub> = v<sub>öteleme</sub> + v<sub>dönme</sub></span>
+              </div>
+
+              <h3 class="problem-title">Kaymadan Yuvarlanan Tekerlekte B Noktasının Yere Göre Hızı</h3>
+
+              <div class="problem-statement">
+                <p>
+                  A merkezli otomobil lastiği yatay düzlem üzerinde sola doğru kaymadan ilerlemektedir. B noktası, yatay sol eksenden <strong>30&deg;</strong> yukarıdadır.
+                </p>
+                <p>
+                  <strong>Tekerleğin merkezinin hızının büyüklüğü v olduğuna göre, B noktasının yere göre hızının büyüklüğü v cinsinden nedir?</strong>
+                  <span class="problem-note">(sin 30&deg; = 1/2, cos 30&deg; = &radic;3/2)</span>
+                </p>
+              </div>
+
+              <div class="choice-grid" data-answer="D" data-explanation="v_öteleme = v ve v_dönme = v arasında 60&deg; açı vardır &rArr; bileşke = &radic;3&middot;v" role="group" aria-label="Soru 8 şıkları">
+                <button class="choice-btn" data-choice="A" type="button"><span class="choice-letter">A)</span><span class="frac"><span>v</span><span>2</span></span></button>
+                <button class="choice-btn" data-choice="B" type="button"><span class="choice-letter">B)</span><span class="frac"><span>&radic;3v</span><span>2</span></span></button>
+                <button class="choice-btn" data-choice="C" type="button"><span class="choice-letter">C)</span> v</button>
+                <button class="choice-btn" data-choice="D" type="button"><span class="choice-letter">D)</span> &radic;3v</button>
+                <button class="choice-btn" data-choice="E" type="button"><span class="choice-letter">E)</span> 2v</button>
+              </div>
+              <div class="choice-feedback mono">Doğru cevap: <strong>D) &radic;3 v</strong> &mdash; Şıkları tıklayarak test edin.</div>
+
+              <div class="solution-box">
+                <div class="solution-head">
+                  <strong>Adım Adım Çözüm</strong>
+                  <span class="mono solution-result">|v<sub>B</sub>| = &radic;3 v &approx; 1.73 v</span>
+                </div>
+                <ol class="solution-steps">
+                  <li><strong>Öteleme hızı:</strong> Tekerleğin her noktası sola doğru <span class="mono">v<sub>öt</sub> = (&minus;v, 0)</span> öteleme hızına sahiptir.</li>
+                  <li><strong>Dönme hızı:</strong> Kaymadan sola yuvarlandığından saat yönünün tersine döner; B noktasındaki teğet dönme hızı büyüklüğü <span class="mono">v</span>'dir ve sola yatayla <strong>60&deg;</strong> açı yapar (yarıçapa 90&deg; dik).</li>
+                  <li><strong>Bileşenler:</strong> <span class="mono">v<sub>dön,x</sub> = &minus;v&middot;sin 30&deg; = &minus;v/2</span>, <span class="mono">v<sub>dön,y</sub> = &minus;v&middot;cos 30&deg; = &minus;(&radic;3/2)v</span>.</li>
+                  <li><strong>Vektörel toplam:</strong> <span class="mono">v<sub>Bx</sub> = &minus;3v/2</span>, <span class="mono">v<sub>By</sub> = &minus;&radic;3v/2</span>.</li>
+                  <li><strong>Büyüklük:</strong> <span class="mono">|v<sub>B</sub>| = &radic;((9/4 + 3/4)v&sup2;) = &radic;(3v&sup2;) = <strong>&radic;3 v</strong></span>.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="problem-sim">
+              <div class="problem-sim-head">
+                <span class="panel-title" style="margin:0;">Canlı Yuvarlanan Tekerlek Vektörleri</span>
+                <button id="p8ResetBtn" class="btn btn-secondary btn-sm" type="button">B Noktasına Dön (30&deg;)</button>
+              </div>
+              <div class="problem-canvas-wrap">
+                <canvas id="p8WheelCanvas" aria-label="Kaymadan yuvarlanan tekerlek hız vektörleri simülasyonu"></canvas>
+              </div>
+              <div class="problem-readout-bar">
+                <div class="readout-pill"><span>B Açısı (soldan yukarı)</span><strong class="mono text-w" id="p8AngleReadout">30&deg;</strong></div>
+                <div class="readout-pill"><span>Vektörler Arası Açı</span><strong class="mono text-r" id="p8BetweenReadout">60&deg;</strong></div>
+                <div class="readout-pill"><span>Yere Göre Hız |v<sub>B</sub>|</span><strong class="mono text-v" id="p8ResReadout">1.732 v (&radic;3v)</strong></div>
+              </div>
+              <div class="problem-controls">
+                <div class="control-row">
+                  <div class="control-header"><label for="p8AngleSlider">B Noktasının Konumu (Sol Yataydan Yukarı &alpha;)</label><span class="mono control-value" id="p8AngleVal">30&deg;</span></div>
+                  <input id="p8AngleSlider" type="range" min="-90" max="270" step="5" value="30" />
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Visual Showcase Gallery & Custom Showcase Cards -->
+    <section id="gallery" class="section section-alt">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="section-kicker">06 &mdash; Görsel Vitrin</p>
+            <h2 class="section-title">Gerçek Dünya DÇH Modelleri ve Özel Galeri</h2>
+            <p class="section-desc">
+              Düzgün çembersel hareketle çalışan fiziksel sistemleri inceleyin, yakından bakmak için görsellere tıklayın, parametrelerini doğrudan simülatöre yükleyin veya kendi vitrin görsellerinizi ekleyin.
+            </p>
+          </div>
+          <button id="openAddModalBtn2" class="btn btn-primary" type="button">
+            + Kendi Görselini ve Fonksiyonunu Ekle
+          </button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Built-in Showcase Cards (plus user-added cards appended via JS) -->
+          <article class="card gallery-card">
+            <div class="gallery-img-wrap" data-lightbox="images/hero-orrery.jpg" data-caption="Hassas Mekanik Gezegen Modeli — Sabit açısal hızlı faz taraması">
+              <img src="images/hero-orrery.jpg" alt="Hassas pirinç ve cam mekanik gezegen modeli" loading="lazy" />
+              <span class="img-zoom-tag">Büyütmek için tıklayın</span>
+            </div>
+            <div class="gallery-body">
+              <div class="gallery-meta">
+                <span class="fn-badge badge-w">Harmonik Mekanizma</span>
+                <span class="mono gallery-params">R=2.5m &middot; &omega;=1.8 rad/s</span>
+              </div>
+              <h3>Hassas Mekanik Gezegen Modeli</h3>
+              <div class="gallery-formula mono">&theta;(t) = &omega;t + &phi;<sub>0</sub></div>
+              <p>
+                Dişli mekanizmalı bir gezegen modeli (orrery), kararlı motor dönüşünü hassas periyodik faz taramasına dönüştürerek sabit açısal hızı ve harmonik izdüşümü somutlaştırır.
+              </p>
+              <button class="btn btn-outline btn-sm load-preset-btn" data-preset="standard" type="button">
+                Simülatöre Yükle &rarr;
+              </button>
+            </div>
+          </article>
+
+          <article class="card gallery-card">
+            <div class="gallery-img-wrap" data-lightbox="images/app-orbit.jpg" data-caption="Çembersel Uydu Yörüngesi — Kütleçekim tam olarak gereken merkezcil kuvveti sağlar">
+              <img src="images/app-orbit.jpg" alt="Dünya çevresinde çembersel yörüngede dönen uydu" loading="lazy" />
+              <span class="img-zoom-tag">Büyütmek için tıklayın</span>
+            </div>
+            <div class="gallery-body">
+              <div class="gallery-meta">
+                <span class="fn-badge badge-r">Astrodinamik</span>
+                <span class="mono gallery-params">R=3.8m &middot; &omega;=0.9 rad/s</span>
+              </div>
+              <h3>Çembersel Uydu Yörüngesi</h3>
+              <div class="gallery-formula mono">v = &radic;(GM / R) , &nbsp; T&sup2; &prop; R&sup3;</div>
+              <p>
+                Çembersel yörüngede kütleçekim kuvveti gereken merkezcil kuvveti dengeler; böylece uydu Dünya çevresinde sabit süratle sürekli serbest düşüş hâlinde döner.
+              </p>
+              <button class="btn btn-outline btn-sm load-preset-btn" data-preset="satellite" type="button">
+                Simülatöre Yükle &rarr;
+              </button>
+            </div>
+          </article>
+
+          <article class="card gallery-card">
+            <div class="gallery-img-wrap" data-lightbox="images/app-centrifuge.svg" data-caption="Laboratuvar Mikrosantrifüjü — Merkezcil ivmenin ω² ile karesel artışı">
+              <img src="images/app-centrifuge.svg" alt="Hassas laboratuvar mikrosantrifüj rotoru" loading="lazy" />
+              <span class="img-zoom-tag">Büyütmek için tıklayın</span>
+            </div>
+            <div class="gallery-body">
+              <div class="gallery-meta">
+                <span class="fn-badge badge-a">Yüksek-G Ayrıştırma</span>
+                <span class="mono gallery-params">R=1.2m &middot; &omega;=5.5 rad/s</span>
+              </div>
+              <h3>Laboratuvar Mikrosantrifüjü</h3>
+              <div class="gallery-formula mono">a<sub>c</sub> = &omega;&sup2;R &nbsp; (&prop; dev/dk&sup2;)</div>
+              <p>
+                Merkezcil ivme açısal hızın karesiyle orantılı arttığından, yüksek devirli kompakt rotorlar numuneleri yoğunluğa göre ayırmak için binlerce G kuvveti üretir.
+              </p>
+              <button class="btn btn-outline btn-sm load-preset-btn" data-preset="centrifuge" type="button">
+                Simülatöre Yükle &rarr;
+              </button>
+            </div>
+          </article>
+
+          <article class="card gallery-card">
+            <div class="gallery-img-wrap" data-lightbox="images/app-banked-curve.jpg" data-caption="Eğimli Velodrom Virajı — Yüzey normal kuvveti bileşeni merkezcil ivmeyi sağlar">
+              <img src="images/app-banked-curve.jpg" alt="Minimalist mimari eğimli çembersel velodrom pisti" loading="lazy" />
+              <span class="img-zoom-tag">Büyütmek için tıklayın</span>
+            </div>
+            <div class="gallery-body">
+              <div class="gallery-meta">
+                <span class="fn-badge badge-v">Araç Dinamiği</span>
+                <span class="mono gallery-params">R=3.2m &middot; &omega;=2.4 rad/s</span>
+              </div>
+              <h3>Eğimli Velodrom Virajı</h3>
+              <div class="gallery-formula mono">tan(&beta;) = v&sup2; / (Rg) = &omega;&sup2;R / g</div>
+              <p>
+                Çembersel bir piste eğim vermek yüzey normal vektörünü içe doğru yatırarak, yanal lastik sürtünmesi olmadan bile gerekli merkezcil kuvveti sağlar.
+              </p>
+              <button class="btn btn-outline btn-sm load-preset-btn" data-preset="banked" type="button">
+                Simülatöre Yükle &rarr;
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Code Implementation Snippets -->
+    <section id="code" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">07 &mdash; Uygulama Referansı</p>
+            <h2 class="section-title">Kodda DÇH Fonksiyonları</h2>
+          </div>
+          <p class="section-desc">
+            Simülasyonlar, veri analizi ve oyun motorları için kullanıma hazır parametrik uygulamalar.
+          </p>
+        </div>
+
+        <div class="card code-card">
+          <div class="code-header">
+            <div class="code-tabs" role="tablist">
+              <button class="code-tab active" data-lang="js" type="button">JavaScript</button>
+              <button class="code-tab" data-lang="py" type="button">Python (NumPy)</button>
+              <button class="code-tab" data-lang="cs" type="button">Unity C#</button>
+            </div>
+            <button id="copyCodeBtn" class="btn btn-secondary btn-sm" type="button">Kodu Kopyala</button>
+          </div>
+          <pre class="code-pre"><code id="codeDisplay" class="mono"></code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>DÇH.lab</strong> &mdash; Düzgün Çembersel Hareket Etkileşimli Vitrini
+      </div>
+      <div class="footer-links">
+        <a href="#simulator">Simülatör</a>
+        <a href="#functions">Fonksiyonlar</a>
+        <a href="#waves">Harmonik Dalgalar</a>
+        <a href="#experiments">Deneyler</a>
+        <a href="#problems">Problemler</a>
+        <a href="#gallery">Galeri</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Görsel önizleme">
+    <div class="lightbox-content">
+      <button id="closeLightboxBtn" class="modal-close" type="button" aria-label="Görsel önizlemeyi kapat">&times;</button>
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Add Custom Showcase Modal -->
+  <div id="addShowcaseModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="addModalTitle">Özel Vitrin Kartı Ekle</h3>
+        <button id="closeAddModalBtn" class="modal-close-inline" type="button" aria-label="Pencereyi kapat">&times;</button>
+      </div>
+      <form id="addShowcaseForm" class="modal-form">
+        <div class="form-group">
+          <label for="customTitle">Başlık</label>
+          <input id="customTitle" type="text" required placeholder="ör., Dönen Yörünge Kılıcı" maxlength="60" />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="customTag">Kategori Etiketi</label>
+            <input id="customTag" type="text" placeholder="ör., Oyun Fiziği" value="Özel Vitrin" maxlength="28" />
+          </div>
+          <div class="form-group">
+            <label for="customFormula">Formül / Fonksiyon</label>
+            <input id="customFormula" type="text" required placeholder="ör., r(t) = (R cos ωt, R sin ωt)" maxlength="60" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="customDesc">Açıklama</label>
+          <textarea id="customDesc" rows="2" required placeholder="Düzgün çembersel hareketin burada nasıl işlediğini kısaca açıklayın..."></textarea>
+        </div>
+        <div class="form-row-3">
+          <div class="form-group">
+            <label for="customR">Ön Ayar R (m)</label>
+            <input id="customR" type="number" min="0.5" max="4.5" step="0.1" value="2.2" />
+          </div>
+          <div class="form-group">
+            <label for="customOmega">Ön Ayar &omega; (rad/s)</label>
+            <input id="customOmega" type="number" min="-6" max="6" step="0.1" value="3.0" />
+          </div>
+          <div class="form-group">
+            <label for="customMass">Ön Ayar m (kg)</label>
+            <input id="customMass" type="number" min="0.5" max="10" step="0.1" value="1.5" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="customImage">Görsel Yükle (PNG, JPG, WebP, SVG)</label>
+          <input id="customImage" type="file" accept="image/*" required />
+          <div id="customImagePreview" class="upload-preview" hidden>
+            <img id="customImagePreviewImg" alt="Yüklenen vitrin görselinin önizlemesi" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="cancelAddModalBtn" class="btn btn-secondary" type="button">İptal</button>
+          <button class="btn btn-primary" type="submit">Galeriye Ekle</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
